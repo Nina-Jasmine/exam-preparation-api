@@ -1,0 +1,123 @@
+openapi: 3.0.0
+info:
+  title: Final Exam Preparation API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+security:
+  - basicAuth: []
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  schemas:
+    Exam:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 64b8f0c2e1b2c3d4e5f67890
+        subject:
+          type: string
+          example: Web Frameworks
+        year:
+          type: number
+          example: 2025
+        totalMarks:
+          type: number
+          example: 100
+
+    ExamInput:
+      type: object
+      properties:
+        subject:
+          type: string
+          example: Web Frameworks
+        year:
+          type: number
+          example: 2025
+        totalMarks:
+          type: number
+          example: 100
+      required:
+        - subject
+        - year
+        - totalMarks
+
+paths:
+  /api/v1/exams:
+    get:
+      summary: Get a list of exams (pagination + year filtering)
+      responses:
+        '200':
+          description: A list of exams
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Exam'
+
+    post:
+      summary: Create a new exam
+      security:
+        - basicAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamInput'
+      responses:
+        '201':
+          description: Exam created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exam'
+
+  /api/v1/exams/{id}:
+    put:
+      summary: Update an exam by ID
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the exam to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamInput'
+      responses:
+        '200':
+          description: Exam updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exam'
+
+    delete:
+      summary: Delete an exam by ID
+      security:
+        - basicAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the exam to delete
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Exam deleted successfully
